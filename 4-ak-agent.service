@@ -1,0 +1,22 @@
+[Unit]
+Description=AK Agent Server (OpenAI-compatible endpoint with server-side tools)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=akagent
+Group=akagent
+WorkingDirectory=/opt/ak-agent
+EnvironmentFile=/etc/ak-agent/agent.env
+ExecStart=/opt/ak-agent/.venv/bin/python /opt/ak-agent/ak_agent_server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/opt/ak-agent/workspace
+
+[Install]
+WantedBy=multi-user.target
