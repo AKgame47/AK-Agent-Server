@@ -38,6 +38,10 @@ It installs Python, the server and a systemd service, and asks two questions:
 When it finishes, the server is running but only on `127.0.0.1`. Nothing on the
 internet can reach it yet. That is deliberate.
 
+## Docker option
+
+The container binds to `0.0.0.0` internally by design so Docker can reach the server. The host port is still published on `127.0.0.1` only, so it is reachable only from the host loopback.
+
 ## Step 2: reach it safely (do this before the app)
 
 Pick one. Both give you an HTTPS address that only you can open.
