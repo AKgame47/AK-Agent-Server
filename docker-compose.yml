@@ -10,5 +10,8 @@ services:
       - "127.0.0.1:8080:8080"
     env_file:
       - ./agent.env
+    # Containers must bind 0.0.0.0 internally; the host publish above stays loopback-only.
+    environment:
+      AK_AGENT_HOST: 0.0.0.0
     volumes:
       - ./workspace:/data
